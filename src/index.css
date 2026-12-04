@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal: #073B78;
+  --color-university: #1264A3;
+  --color-gold: #D8B45A;
+  --color-soft-white: #F5F8FC;
+  --color-dark-text: #202D3B;
+}
+
+/* Automatic site-wide defaults */
+@layer base {
+  body {
+    @apply bg-soft-white text-dark-text antialiased;
+  }
+}
