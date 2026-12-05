@@ -15,7 +15,7 @@ export default function SplitFeatureBox({
 }) {
   return (
     <div className="bg-[#EEF2F9] rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-slate-200/70">
-      <div className="lg:col-span-6 relative min-h-75 bg-slate-200">
+      <div className="lg:col-span-6 relative min-h-75git bg-slate-200">
         {imageSrc && (
           <img src={imageSrc} alt={title} className="w-full h-full object-cover" />
         )}
