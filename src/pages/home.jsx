@@ -17,8 +17,8 @@ import SplitFeatureBox from "../components/ui/SplitFeatureBox";
 import CalloutBanner from "../components/ui/CalloutBanner";
 
 // Replace these paths with your verified assets in src/assets/
-import stCatherineImg from "../assets/st-catherine.jpg";
-import constructionConceptImg from "../assets/church-construction.jpg";
+import stCatherineImg from "../assets/stcatherine.jpeg";
+import constructionConceptImg from "../assets/construction.jpeg";
 
 export default function Home() {
   const communityPillars = [
