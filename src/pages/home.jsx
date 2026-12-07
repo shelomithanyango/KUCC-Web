@@ -269,13 +269,13 @@ export default function Home() {
           {/* Right Column: Cream Quote Card */}
           <div className="lg:col-span-6">
             <div className="bg-[#FAF7EE] border border-[#EAE2C8] rounded-2xl p-8 md:p-12 text-center">
-              <span className="block font-serif text-4xl text- gold leading-none mb-3">
-                “
+              <span className="block font-serif text-4xl text- gold leading-none mb-4">
+                 “
               </span>
               <blockquote className="font-serif text-xl md:text-2xl font-bold text- royal leading-snug mb-5">
-                Be who God meant you to be
+                "Be who God meant you to be
                 <br />
-                and you will set the world on fire.
+                and you will set the world on fire."
               </blockquote>
               <p className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#B8963E]">
                 St. Catherine of Siena &nbsp;•&nbsp; Our Patron Saint

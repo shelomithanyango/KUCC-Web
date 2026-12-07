@@ -1,18 +1,19 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
-import logo from '../assets/logo.png'; // Update filename to match your asset
+import logo from '../assets/KUCC-logo.png'; // Update filename to match your asset
 
 const Footer = () => {
   const chaplaincyLinks = [
-    { name: 'About us', href: '#about' },
-    { name: 'Our community', href: '#community' },
-    { name: 'Spiritual life', href: '#spiritual-life' },
+    { name: 'About us', to: '/about' },
+    { name: 'Our community', to: '/community' },
+    { name: 'Spiritual life', to: '/spiritual-life' },
   ];
 
   const connectedLinks = [
-    { name: 'Events & announcements', href: '#events' },
-    { name: 'Our church project', href: '#construction' },
-    { name: 'Contact & visit', href: '#contact' },
+    { name: 'Events & announcements', to: '/events' },
+    { name: 'Our church project', to: '/construction' },
+    { name: 'Contact & visit', to: '/contact' },
   ];
 
   return (
@@ -22,7 +23,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12">
           {/* Brand Column */}
           <div className="md:col-span-6 space-y-4">
-            <a href="#home" className="inline-flex items-center gap-3">
+            <Link to="/" className="inline-flex items-center gap-3">
               <img
                 src={logo}
                 alt="Kibabii University Logo"
@@ -31,7 +32,7 @@ const Footer = () => {
               <span className="font-serif font-bold text-royal text-lg md:text-xl tracking-wide uppercase">
                 Kibabii University
               </span>
-            </a>
+            </Link>
 
             <p className="text-sm sm:text-base text-dark-text/75 leading-relaxed max-w-sm">
               Growing in faith. Building community.
@@ -53,12 +54,12 @@ const Footer = () => {
             <ul className="space-y-2.5 text-sm text-dark-text/75">
               {chaplaincyLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.to}
                     className="hover:text-university transition-colors"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -72,12 +73,12 @@ const Footer = () => {
             <ul className="space-y-2.5 text-sm text-dark-text/75">
               {connectedLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.to}
                     className="hover:text-university transition-colors"
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

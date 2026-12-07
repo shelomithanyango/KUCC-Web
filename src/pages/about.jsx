@@ -13,7 +13,7 @@ import FeatureCard from "../components/ui/FeatureCard";
 import CalloutBanner from "../components/ui/CalloutBanner";
 
 // Replace with your verified St. Catherine of Siena asset in src/assets/
-import stCatherineImg from "../assets/st-catherine.jpg";
+import stCatherineImg from "../assets/stcatherine.jpeg";
 
 export default function AboutUs() {
   const coreValues = [

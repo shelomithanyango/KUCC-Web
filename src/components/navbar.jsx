@@ -1,18 +1,19 @@
 import React, { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { MapPin, Heart, Menu, X } from 'lucide-react';
-import logo from '../assets/KUCC-logo.png'; // Update filename to match your asset
+import logo from '../assets/KUCC-logo.png';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { name: 'Home', href: '#home', active: true },
-    { name: 'About Us', href: '#about', active: false },
-    { name: 'Our Community', href: '#community', active: false },
-    { name: 'Spiritual Life', href: '#spiritual-life', active: false },
-    { name: 'Events', href: '#events', active: false },
-    { name: 'Construction', href: '#construction', active: false },
-    { name: 'Contact', href: '#contact', active: false },
+    { name: 'Home', to: '/', end: true },
+    { name: 'About Us', to: '/about' },
+    { name: 'Our Community', to: '/community' },
+    { name: 'Spiritual Life', to: '/spiritual-life' },
+    { name: 'Events', to: '/events' },
+    { name: 'Construction', to: '/construction' },
+    { name: 'Contact', to: '/contact' },
   ];
 
   return (
@@ -27,12 +28,12 @@ const Navbar = () => {
               <MapPin className="w-3.5 h-3.5 text-royal" />
               Kibabii University, Bungoma, Kenya
             </span>
-            <a
-              href="#contact"
+            <Link
+              to="/contact"
               className="hover:text-royal transition-colors font-medium"
             >
               Get in touch
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -40,7 +41,7 @@ const Navbar = () => {
       {/* Main Navigation Bar */}
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand / Logo */}
-        <a href="#home" className="flex items-center gap-3 shrink-0">
+        <Link to="/" className="flex items-center gap-3 shrink-0">
           <img
             src={logo}
             alt="Kibabii University Logo"
@@ -54,35 +55,42 @@ const Navbar = () => {
               Catholic Chaplaincy
             </span>
           </div>
-        </a>
+        </Link>
 
         {/* Desktop Links */}
         <div className="hidden lg:flex items-center space-x-7">
           {navLinks.map((link) => (
-            <a
+            <NavLink
               key={link.name}
-              href={link.href}
-              className={`relative py-2 text-sm font-medium transition-colors ${
-                link.active
-                  ? 'text-royal font-semibold'
-                  : 'text-dark-text hover:text-university'
-              }`}
+              to={link.to}
+              end={link.end}
+              className={({ isActive }) =>
+                `relative py-2 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'text-royal font-semibold'
+                    : 'text-dark-text hover:text-university'
+                }`
+              }
             >
-              {link.name}
-              {link.active && (
-                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gold rounded-full" />
+              {({ isActive }) => (
+                <>
+                  <span>{link.name}</span>
+                  {isActive && (
+                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gold rounded-full" />
+                  )}
+                </>
               )}
-            </a>
+            </NavLink>
           ))}
 
           {/* Give Button */}
-          <a
-            href="#give"
+          <Link
+            to="/construction"
             className="inline-flex items-center gap-2 bg-royal hover:bg-university text-white text-sm font-medium px-5 py-2.5 rounded-md transition-colors shadow-xs"
           >
             <Heart className="w-4 h-4" />
             <span>Give</span>
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -99,28 +107,31 @@ const Navbar = () => {
       {isOpen && (
         <div className="lg:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
           {navLinks.map((link) => (
-            <a
+            <NavLink
               key={link.name}
-              href={link.href}
+              to={link.to}
+              end={link.end}
               onClick={() => setIsOpen(false)}
-              className={`block px-3 py-2.5 rounded-md text-sm font-medium ${
-                link.active
-                  ? 'bg-soft-white text-royal font-semibold border-l-4 border-gold'
-                  : 'text-dark-text hover:bg-soft-white hover:text-university'
-              }`}
+              className={({ isActive }) =>
+                `block px-3 py-2.5 rounded-md text-sm font-medium ${
+                  isActive
+                    ? 'bg-soft-white text-royal font-semibold border-l-4 border-gold'
+                    : 'text-dark-text hover:bg-soft-white hover:text-university'
+                }`
+              }
             >
               {link.name}
-            </a>
+            </NavLink>
           ))}
           <div className="pt-2">
-            <a
-              href="#give"
+            <Link
+              to="/construction"
               onClick={() => setIsOpen(false)}
               className="w-full flex items-center justify-center gap-2 bg-royal hover:bg-university text-white text-sm font-medium px-5 py-2.5 rounded-md transition-colors"
             >
               <Heart className="w-4 h-4" />
               <span>Give</span>
-            </a>
+            </Link>
           </div>
         </div>
       )}
