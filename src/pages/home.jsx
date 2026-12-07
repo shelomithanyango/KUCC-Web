@@ -61,15 +61,15 @@ export default function Home() {
   ];
 
   return (
-    <div className="bg-white text-[#202D3B]">
+    <div className="bg-white text-dark-text">
       {/* 1. ROYAL BLUE HERO SECTION */}
       <section className="bg-[#15286B] text-white pt-14 pb-24 md:pt-20 md:pb-28 px-6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Mission & CTAs */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-[1.5px] bg-[#D8B45A]" />
-              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#D8B45A]">
+              <span className="w-6 h-[1.5px] bg-gold" />
+              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-gold">
                 Welcome to our faith community
               </p>
             </div>
@@ -88,7 +88,7 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-5 pt-2">
               <Link
                 to="/community"
-                className="inline-flex items-center gap-2.5 bg-[#E3C15A] hover:bg-[#D8B45A] text-[#073B78] font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors"
+                className="inline-flex items-center gap-2.5 bg-[#E3C15A] hover:bg-gold text-royal font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors"
               >
                 <span>Find your place with us</span>
                 <ArrowRight className="w-4 h-4" />
@@ -96,7 +96,7 @@ export default function Home() {
 
               <Link
                 to="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-[#D8B45A] transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-gold transition-colors"
               >
                 <span>Discover our chaplaincy</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -104,7 +104,7 @@ export default function Home() {
             </div>
 
             <div className="pt-4 flex items-center gap-3.5 text-xs text-slate-300">
-              <div className="w-8 h-8 rounded-full border border-white/25 flex items-center justify-center text-[#D8B45A] shrink-0">
+              <div className="w-8 h-8 rounded-full border border-white/25 flex items-center justify-center text-gold shrink-0">
                 <Cross className="w-3.5 h-3.5" />
               </div>
               <div>
@@ -120,18 +120,18 @@ export default function Home() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-md">
               {/* Subtle offset decorative frame */}
-              <div className="hidden sm:block absolute -bottom-3 -right-3 w-full h-full rounded-t-full rounded-b-2xl border border-[#D8B45A]/30 pointer-events-none" />
+              <div className="hidden sm:block absolute -bottom-3 -right-3 w-full h-full rounded-t-full rounded-b-2xl border border-gold/30 pointer-events-none" />
 
-              <div className="relative rounded-t-full rounded-b-2xl overflow-hidden border border-[#D8B45A]/40 bg-[#0D1E54] shadow-xl">
+              <div className="relative rounded-t-full rounded-b-2xl overflow-hidden border border-gold/40 bg-[#0D1E54] shadow-xl">
                 <img
                   src={stCatherineImg}
                   alt="St. Catherine of Siena"
-                  className="w-full h-[420px] sm:h-[460px] object-cover object-top"
+                  className="w-full h-105 sm:h-115 object-cover object-top"
                 />
 
                 {/* Bottom Gradient Overlay */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-6 pt-16 text-white">
-                  <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#D8B45A] mb-1">
+                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t  from-black/85 via-black/45 to-transparent p-6 pt-16 text-white">
+                  <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-gold mb-1">
                     Our Patron Saint
                   </p>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">
@@ -159,7 +159,7 @@ export default function Home() {
               <Cross className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-serif text-base md:text-lg font-bold text-[#073B78]">
+              <h2 className="font-serif text-base md:text-lg font-bold text- royal">
                 Come, let us worship.
               </h2>
               <p className="text-xs text-slate-500">
@@ -170,9 +170,11 @@ export default function Home() {
 
           {/* Holy Mass */}
           <div className="md:col-span-3 md:border-l md:border-slate-200 md:pl-6 flex items-start gap-3">
-            <Church className="w-4 h-4 text-[#1264A3] mt-0.5 shrink-0" />
+            <Church className="w-4 h-4 text- university mt-0.5 shrink-0" />
             <div>
-              <p className="text-xs font-bold text-[#073B78]">Holy Mass</p>
+              <p className="text-xs font-bold text- royal">
+                Holy Mass
+              </p>
               <p className="text-[11px] text-slate-500">
                 Gather with our faith community
               </p>
@@ -181,9 +183,9 @@ export default function Home() {
 
           {/* Prayer & fellowship */}
           <div className="md:col-span-3 md:border-l md:border-slate-200 md:pl-6 flex items-start gap-3">
-            <Clock className="w-4 h-4 text-[#1264A3] mt-0.5 shrink-0" />
+            <Clock className="w-4 h-4 text- university mt-0.5 shrink-0" />
             <div>
-              <p className="text-xs font-bold text-[#073B78]">
+              <p className="text-xs font-bold text- royal">
                 Prayer &amp; fellowship
               </p>
               <p className="text-[11px] text-slate-500">
@@ -196,7 +198,7 @@ export default function Home() {
           <div className="md:col-span-2 md:text-right">
             <Link
               to="/spiritual-life"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#073B78] hover:text-[#1264A3] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text- royal hover:text- university transition-colors"
             >
               <span>Explore spiritual life</span>
               <ArrowRight className="w-4 h-4" />
@@ -242,10 +244,10 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column */}
           <div className="lg:col-span-6 space-y-4">
-            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#1264A3]">
+            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-university">
               You don't have to walk alone
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#073B78] leading-tight">
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text- royal leading-tight">
               Your university years.
               <br />A deeper sense of purpose.
             </h2>
@@ -256,7 +258,7 @@ export default function Home() {
             <div className="pt-2">
               <Link
                 to="/community"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#073B78] hover:text-[#1264A3] transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text- royal hover:text- university transition-colors"
               >
                 <span>Meet your community</span>
                 <ArrowRight className="w-4 h-4" />
@@ -267,10 +269,10 @@ export default function Home() {
           {/* Right Column: Cream Quote Card */}
           <div className="lg:col-span-6">
             <div className="bg-[#FAF7EE] border border-[#EAE2C8] rounded-2xl p-8 md:p-12 text-center">
-              <span className="block font-serif text-4xl text-[#D8B45A] leading-none mb-3">
+              <span className="block font-serif text-4xl text- gold leading-none mb-3">
                 “
               </span>
-              <blockquote className="font-serif text-xl md:text-2xl font-bold text-[#073B78] leading-snug mb-5">
+              <blockquote className="font-serif text-xl md:text-2xl font-bold text- royal leading-snug mb-5">
                 Be who God meant you to be
                 <br />
                 and you will set the world on fire.
