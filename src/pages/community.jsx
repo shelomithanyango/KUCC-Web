@@ -5,6 +5,7 @@ import SectionHeading from "../components/ui/SectionHeading";
 import FeatureCard from "../components/ui/FeatureCard";
 import JumuiyaCard from "../components/ui/JumuiyaCard";
 import CalloutBanner from "../components/ui/CalloutBanner";
+import JumuiyasSection from "../components/JumuiyaSection";
 
 export default function OurCommunity() {
   const communityMinistries = [
@@ -41,7 +42,7 @@ export default function OurCommunity() {
       id: number,
       status: "Name awaiting confirmation",
       name: `Jumuiya ${number}`,
-      patron: "Patron saint to be confirmed",
+      'feastDay': "feast day to be confirmed",
       to: `#jumuiya-${number}`,
     };
   });
@@ -71,18 +72,9 @@ export default function OurCommunity() {
           title="Our ten Jumuiyas."
           subtitle="Each Jumuiya gathers students in prayer, Bible sharing and mutual support across campus."
         />
+        <JumuiyasSection />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {jumuiyas.map((jumuiya) => (
-            <JumuiyaCard
-              key={jumuiya.id}
-              status={jumuiya.status}
-              name={jumuiya.name}
-              patron={jumuiya.patron}
-              to={jumuiya.to}
-            />
-          ))}
-        </div>
+       
       </section>
 
       {/* 4. CONTAINED "NEW TO THE CHAPLAINCY?" BANNER */}
