@@ -19,7 +19,7 @@ export default function OurCommunity() {
     },
     {
       icon: <BookOpen className="w-5 h-5" />,
-      title: "Choir & liturgical ministries",
+      title: "Choir & Devotional groups",
       description:
         "Use your gifts in music, reading and the service of the liturgy. Discover a meaningful way to participate.",
       linkText: "Ask how to get involved",

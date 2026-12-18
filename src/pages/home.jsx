@@ -19,6 +19,7 @@ import CalloutBanner from "../components/ui/CalloutBanner";
 // Replace these paths with your verified assets in src/assets/
 import stCatherineImg from "../assets/stcatherine.jpeg";
 import constructionConceptImg from "../assets/construction.jpeg";
+import PatronSaintFloating from "../components/PatronSaintFloating";
 
 export default function Home() {
   const communityPillars = [
@@ -143,6 +144,7 @@ export default function Home() {
                   <p className="text-[10px] text-slate-400 text-right mt-2">
                     Devotional illustration
                   </p>
+                  <PatronSaintFloating />
                 </div>
               </div>
             </div>

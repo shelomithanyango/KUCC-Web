@@ -88,7 +88,9 @@ export default function JumuiyasSection() {
             name={item.name}
             feastDay={item.feastDay}
             imageSrc={item.image}
-            onViewDetails={() => setActiveJumuiya(item)}
+            onViewDetails={() => setActiveJumuiya(item)
+              
+            }
           />
         ))}
       </div>
