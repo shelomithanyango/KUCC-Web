@@ -65,7 +65,7 @@ const jumuiyasList = [
   {
     id: "jumuiya-09",
     name: "St. Joseph the Worker",
-    feastDay: "March 19",
+    feastDay: "May 1",
     image: stjosephImg,
   },
   {

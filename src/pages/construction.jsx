@@ -8,6 +8,9 @@ import {
   Users,
   ArrowRight,
   CheckCircle2,
+  Copy,
+  Check,
+  Building2,
 } from "lucide-react";
 
 import PageBanner from "../components/ui/PageBanner";
@@ -23,12 +26,19 @@ export default function Construction() {
   const [activeTab, setActiveTab] = useState("financial");
   const [showPledgeForm, setShowPledgeForm] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [copiedField, setCopiedField] = useState(null);
   const [formData, setFormData] = useState({
     fullName: "",
     contact: "",
     supportType: "Financial contribution",
     details: "",
   });
+
+  const handleCopy = (field, value) => {
+    navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
 
   const tabs = [
     {
@@ -37,8 +47,14 @@ export default function Construction() {
       icon: <Heart className="w-4 h-4" />,
       heading: "Help lay the foundation.",
       description:
-        "Every contribution brings our community closer to a dedicated place of worship. Official M-Pesa Paybill or Till details will appear here after verification.",
+        "Every contribution brings our community closer to a dedicated place of worship. Give directly via Family Bank M-Pesa Paybill below or prepare a pledge.",
       buttonText: "Prepare a pledge",
+      paybillDetails: {
+        bank: "Family Bank (Lipa Na Family)",
+        paybill: "222111",
+        account: "2648145",
+        businessName: "ST. CATHERINE OF SIENA KIBABII UNIVERSITY",
+      },
     },
     {
       id: "materials",
@@ -158,7 +174,7 @@ export default function Construction() {
           })}
         </div>
 
-        {/* Active Tab Card + Transparency Split */}
+        {/* Active Tab Card + Paybill / Transparency Split */}
         <div className="bg-soft-white border border-royal/10 rounded-2xl p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Side: Tab Details */}
           <div className="lg:col-span-6 space-y-4">
@@ -180,19 +196,112 @@ export default function Construction() {
             </div>
           </div>
 
-          {/* Right Side: Transparency Box */}
-          <div className="lg:col-span-6 lg:border-l lg:border-royal/10 lg:pl-8 space-y-3">
-            <div className="w-9 h-9 rounded-lg bg-gold/15 text-royal flex items-center justify-center">
-              <Church className="w-5 h-5" />
-            </div>
-            <h4 className="font-serif text-lg font-bold text-royal">
-              Transparency at every step
-            </h4>
-            <p className="text-dark-text/80 text-sm leading-relaxed">
-              Verified fundraising totals, project milestones and committee
-              contacts are awaiting confirmation. No payments are collected on
-              this website.
-            </p>
+          {/* Right Side: Paybill Card (when Financial tab is active) or Transparency Box */}
+          <div className="lg:col-span-6 lg:border-l lg:border-royal/10 lg:pl-8">
+            {currentTab.paybillDetails ? (
+              <div className="bg-white border border-royal/15 rounded-xl p-5 space-y-3.5 shadow-xs">
+                <div className="flex items-center justify-between border-b border-royal/10 pb-2.5">
+                  <div className="flex items-center gap-2 text-royal font-bold text-sm">
+                    <Building2 className="w-4 h-4 text-university" />
+                    <span>{currentTab.paybillDetails.bank}</span>
+                  </div>
+                  <span className="text-[11px] font-semibold bg-gold/20 text-royal px-2.5 py-0.5 rounded-full">
+                    Official Account
+                  </span>
+                </div>
+
+                {/* Paybill Number */}
+                <div className="bg-soft-white border border-royal/10 rounded-lg px-4 py-2.5 flex items-center justify-between">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-dark-text/60">
+                      M-Pesa Paybill Number
+                    </p>
+                    <p className="text-xl font-bold text-royal tracking-wide">
+                      {currentTab.paybillDetails.paybill}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopy("paybill", currentTab.paybillDetails.paybill)
+                    }
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-royal hover:text-white text-royal border border-royal/15 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                  >
+                    {copiedField === "paybill" ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Account Number */}
+                <div className="bg-soft-white border border-royal/10 rounded-lg px-4 py-2.5 flex items-center justify-between">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-dark-text/60">
+                      Account Number
+                    </p>
+                    <p className="text-xl font-bold text-royal tracking-wide">
+                      {currentTab.paybillDetails.account}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopy("account", currentTab.paybillDetails.account)
+                    }
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white hover:bg-royal hover:text-white text-royal border border-royal/15 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                  >
+                    {copiedField === "account" ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Business Name */}
+                <div className="bg-[#F5F3EA] border border-gold/40 rounded-lg px-4 py-2.5">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-royal/75">
+                    Business / Account Name
+                  </p>
+                  <p className="text-xs sm:text-sm font-bold text-royal mt-0.5">
+                    {currentTab.paybillDetails.businessName}
+                  </p>
+                </div>
+
+                <p className="text-[11px] text-dark-text/65">
+                  Also available via PesaPap Mobile App or by dialing{" "}
+                  <span className="font-semibold text-royal">*325#</span>.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <div className="w-9 h-9 rounded-lg bg-gold/15 text-royal flex items-center justify-center">
+                  <Church className="w-5 h-5" />
+                </div>
+                <h4 className="font-serif text-lg font-bold text-royal">
+                  Transparency at every step
+                </h4>
+                <p className="text-dark-text/80 text-sm leading-relaxed">
+                  Verified fundraising totals, project milestones and committee
+                  contacts are awaiting confirmation. No payments are collected on
+                  this website.
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Inline No-Registration Pledge Form */}
@@ -206,8 +315,14 @@ export default function Construction() {
                       Pledge summary prepared
                     </h4>
                     <p className="text-sm text-dark-text/80 mt-1">
-                      Thank you, <span className="font-semibold">{formData.fullName}</span>. Your offer under{" "}
-                      <span className="font-semibold">{formData.supportType}</span> has been recorded locally for follow-up once official committee contacts are published.
+                      Thank you,{" "}
+                      <span className="font-semibold">{formData.fullName}</span>.
+                      Your offer under{" "}
+                      <span className="font-semibold">
+                        {formData.supportType}
+                      </span>{" "}
+                      has been recorded locally for follow-up once official
+                      committee contacts are published.
                     </p>
                   </div>
                 </div>
